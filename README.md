@@ -2,6 +2,8 @@ A web screenshot container based on [phantomjs](http://phantomjs.org/)'s [raster
 
 Based on a [phantomjs container](https://github.com/ubermuda/docker-phantomjs).
 
+**Note:** PhantomJS development was discontinued in 2018. This project uses PhantomJS 2.1.1 (the final version) on Debian 12 (Bookworm). For new projects, consider using modern alternatives like [Puppeteer](https://pptr.dev/) or [Playwright](https://playwright.dev/).
+
 ## Quick Start
 Run the following command:
 

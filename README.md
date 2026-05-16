@@ -1,41 +1,57 @@
-A web screenshot container based on [phantomjs](http://phantomjs.org/)'s [rasterize.js](https://raw.githubusercontent.com/ariya/phantomjs/master/examples/rasterize.js).
+A Playwright-based Docker container for rendering screenshots and PDFs from a URL.
 
-Based on a [phantomjs container](https://github.com/ubermuda/docker-phantomjs).
+The command-line interface remains compatible with the original PhantomJS-based image:
 
-## Quick Start
-Run the following command:
+```sh
+docker run --rm -v "$PWD:/srv" lifenz/docker-screenshot https://google.com test.png 1920px 2000 1
+```
 
-    $ docker run --rm -v $PWD:/srv lifenz/docker-screenshot https://google.com test.png 1920px 2000 1
-  
+Arguments:
 
-Such as:
-test.png -> file name to be saved
-1920px -> the resolution of the target picture
-2000 -> the time to wait in ms
-1 -> the page zoom factor
+```text
+URL output paperwidth*paperheight|paperformat wait [zoom]
+```
+
+- `output`: file name to save under `/srv`, usually from a bind mount.
+- `paperwidth*paperheight|paperformat`: image size or PDF paper size.
+- `wait`: time to wait after page load, in milliseconds.
+- `zoom`: optional page zoom factor.
+
+Image examples:
+
+```sh
+docker run --rm -v "$PWD:/srv" screenshot https://google.com full.png 1920px 2000 1
+docker run --rm -v "$PWD:/srv" screenshot https://google.com clipped.png '800px*600px' 2000 1
+```
+
+PDF examples:
+
+```sh
+docker run --rm -v "$PWD:/srv" screenshot https://google.com page.pdf A4 2000
+docker run --rm -v "$PWD:/srv" screenshot https://google.com custom.pdf '5in*7.5in' 2000
+```
 
 ## Local Build
 
-    $ git clone git@github.com:ngsimon/docker-screenshot.git
-    $ cd docker-screenshot
-    $ docker build -t screenshot .
+```sh
+docker build -t screenshot .
+```
 
 ## Local Usage
 
-Because phantomjs runs inside the container, you need to bind mount a volume to retrieve the screenshot.
+The container writes screenshots to `/srv`, so bind mount the directory where you want output files created:
 
-The container is configured to write screenshots to `/srv`, so bind-mounting `$PWD` (or whatever directory you want to screenshot created in) to it seems like a good idea.
+```sh
+docker run --rm -v "$PWD:/srv" screenshot https://google.com test.png 1920px 2000 1
+```
 
-    $ docker run --rm -v $PWD:/srv screenshot https://google.com test.png 1920px 2000 1
-  
+## Development
 
-Such as:
-test.png -> file name to be saved
-1920px -> the resolution of the target picture
-2000 -> the time to wait in ms
-1 -> the page zoom factor
+Install dependencies and run the unit tests:
 
+```sh
+npm install
+npm test
+```
 
-## Other
-Based on the original project: https://github.com/ubermuda/docker-screenshot
-Modified sources: https://github.com/ngsimon/docker-screenshot
+The Docker image is based on the official Playwright Noble image and pins the Playwright package to the matching version.

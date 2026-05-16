@@ -1,0 +1,16 @@
+{
+  "name": "docker-screenshot",
+  "version": "1.0.0",
+  "description": "A Dockerized Playwright screenshot and PDF renderer.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright": "1.60.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

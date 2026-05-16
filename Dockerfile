@@ -1,16 +1,15 @@
-FROM debian:jessie
+FROM mcr.microsoft.com/playwright:v1.60.0-noble
 
-ENV DEBIAN_FRONTEND noninteractive
-ENV PHANTOM_JS_VERSION 2.1.1-linux-x86_64
+ENV NODE_ENV=production
 
-RUN apt-get update && \
-  apt-get install -y curl bzip2 libfreetype6 libfontconfig && \
-  curl -sSL https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-$PHANTOM_JS_VERSION.tar.bz2 | tar xjC / && \
-  ln -s phantomjs-$PHANTOM_JS_VERSION /phantomjs
+WORKDIR /app
 
-ADD ./rasterize.js /rasterize.js
+COPY package.json package-lock.json ./
+RUN PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --omit=dev
+
+COPY rasterize.js ./
 
 VOLUME ["/srv"]
 WORKDIR /srv
 
-ENTRYPOINT ["/phantomjs/bin/phantomjs", "/rasterize.js"]
+ENTRYPOINT ["node", "/app/rasterize.js"]
